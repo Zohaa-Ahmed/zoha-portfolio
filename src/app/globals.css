@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fff9fa;
+  --surface: #ffffff;
+  --surface-elevated: #fdf2f5;
+  --border: #f2d8e1;
+  --border-strong: #e6bfce;
+  --text-primary: #1d1318;
+  --text-secondary: #69535d;
+  --accent: #be3466;
+  --accent-hover: #9b2550;
+  --pill-bg: #fce9f0;
+  --pill-text: #9b2550;
+  --nav-bg: rgba(255, 249, 250, 0.86);
+  --contrib-0: #f7e9ee;
+  --contrib-1: #f4c6d7;
+  --contrib-2: #e78cae;
+  --contrib-3: #d25082;
+  --contrib-4: #9b2550;
+  --shadow-card: 0 1px 2px rgba(29, 19, 24, 0.03), 0 12px 32px -18px rgba(155, 37, 80, 0.14);
+  --shadow-card-hover: 0 2px 6px rgba(29, 19, 24, 0.04), 0 18px 42px -20px rgba(155, 37, 80, 0.22);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #130d10;
+  --surface: #1d1418;
+  --surface-elevated: #25191f;
+  --border: #35232b;
+  --border-strong: #4a313c;
+  --text-primary: #faf2f5;
+  --text-secondary: #b89ea9;
+  --accent: #f07aa3;
+  --accent-hover: #f7a1bf;
+  --pill-bg: #2e1b23;
+  --pill-text: #f7a1bf;
+  --nav-bg: rgba(19, 13, 16, 0.86);
+  --contrib-0: #24191e;
+  --contrib-1: #4d2233;
+  --contrib-2: #7e2d4d;
+  --contrib-3: #c14a79;
+  --contrib-4: #f07aa3;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24), 0 16px 36px -22px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.32), 0 22px 44px -20px rgba(240, 122, 163, 0.16);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-pill-bg: var(--pill-bg);
+  --color-pill-text: var(--pill-text);
+  --font-display: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+::selection {
+  background-color: var(--pill-bg);
+  color: var(--pill-text);
+}
+
+/* Subtle editorial rose wash on hero top edge */
+.hero-wash {
+  background:
+    radial-gradient(
+      ellipse 72% 58% at 18% 0%,
+      color-mix(in srgb, var(--pill-bg) 72%, transparent) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 46% 42% at 88% 12%,
+      color-mix(in srgb, var(--accent) 7%, transparent) 0%,
+      transparent 70%
+    );
+}
+
+/* Seamless infinite marquee ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Refined focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Custom hairline scrollbars for contribution heatmap on mobile */
+.subtle-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
 }
